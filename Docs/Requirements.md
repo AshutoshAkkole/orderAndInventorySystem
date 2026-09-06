@@ -25,6 +25,7 @@ Differentiation between user and admin through login
 | api                    | method | description                                                       |
 |------------------------|--------|-------------------------------------------------------------------|
 | /auth/login            | post   | login user and assign rbac to session                             |
+| /auth/signup           | post   | signup user                                                       |
 | /products              | get    | get all the products                                              |
 | /products/{id}         | get    | get details of one product                                        |
 | /products              | post   | admin is able to add array of product type                        |

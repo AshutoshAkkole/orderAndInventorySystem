@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 public class Product {
 
     @Id
-    int id;
+    Integer id;
     String name;
     int stock;
     int price;
