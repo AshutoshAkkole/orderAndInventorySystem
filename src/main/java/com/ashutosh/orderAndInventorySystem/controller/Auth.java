@@ -2,7 +2,7 @@ package com.ashutosh.orderAndInventorySystem.controller;
 
 
 import com.ashutosh.orderAndInventorySystem.DTO.SignUpRequest;
-import com.ashutosh.orderAndInventorySystem.service.AuthService;
+import com.ashutosh.orderAndInventorySystem.service.auth.AuthService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,9 +24,18 @@ public class Auth {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<String> login() {
+    public ResponseEntity<String> login(@RequestBody SignUpRequest loginRequest) {
 
-        return ResponseEntity.status(HttpStatus.OK).body("Login In");
+        String token;
+
+        try {
+            token = authService.loginUser(loginRequest);
+            return ResponseEntity.status(HttpStatus.OK).body(token);
+        }catch (Exception e){
+            System.out.println("Error occurred: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
+
     }
 
     @PostMapping("/signup")
